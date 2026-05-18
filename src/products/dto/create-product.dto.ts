@@ -6,4 +6,7 @@ export class CreateProductDto {
 
   @IsNumber()
   price: number;
+
+  @IsNumber()
+  userId: number;
 }
