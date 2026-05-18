@@ -6,6 +6,7 @@ import {
   Post,
   Delete,
   ParseIntPipe,
+  Query,
 } from '@nestjs/common';
 import { ProductsService } from './products.service';
 import { CreateProductDto } from './dto/create-product.dto';
@@ -15,8 +16,8 @@ export class ProductsController {
   constructor(private readonly productsService: ProductsService) {}
 
   @Get()
-  getAllProducts() {
-    return this.productsService.getAllProducts();
+  getAllProducts(@Query('search') search?: string) {
+    return this.productsService.getAllProducts(search);
   }
 
   @Get(':id')
@@ -30,7 +31,7 @@ export class ProductsController {
   }
 
   @Delete('delete/:id')
-  deleteProduct(@Param('id') id: number) {
+  deleteProduct(@Param('id', ParseIntPipe) id: number) {
     return this.productsService.deleteProduct(id);
   }
 }

@@ -6,21 +6,17 @@ import { PrismaService } from '../prisma/prisma.service';
 export class ProductsService {
   constructor(private prisma: PrismaService) {}
 
-  getAllProducts() {
-    return [
-      {
-        name: 'Iphone',
-        price: 1000,
-      },
-      {
-        name: 'Samsung',
-        price: 1000,
-      },
-      {
-        name: 'Xiaomi',
-        price: 500,
-      },
-    ];
+  async getAllProducts(search?: string) {
+    return this.prisma.product.findMany({
+      where: search
+        ? {
+            title: {
+              contains: search,
+              mode: 'insensitive',
+            },
+          }
+        : {},
+    });
   }
 
   async createProduct(dto: CreateProductDto) {
@@ -29,8 +25,10 @@ export class ProductsService {
     });
   }
 
-  deleteProduct(id: number) {
-    return `Product with id ${id} has been deleted`;
+  async deleteProduct(id: number) {
+    return this.prisma.product.delete({
+      where: { id },
+    });
   }
 
   async getProduct(id: number) {
