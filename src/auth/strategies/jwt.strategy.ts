@@ -10,7 +10,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
 
       ignoreExpiration: false,
 
-      secretOrKey: 'SUPER_SECRET',
+      secretOrKey: 'secret', // This must match the secret in AuthModule!
     });
   }
 
